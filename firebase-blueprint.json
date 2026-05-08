@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Tour": {
+      "title": "Tour",
+      "description": "A travel package offered by SamoTur.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Name of the tour" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "duration": { "type": "string", "description": "Duration (e.g., 7 days)" },
+        "image": { "type": "string", "description": "URL to tour image" },
+        "location": { "type": "string", "description": "Destination location" },
+        "category": { "type": "string", "description": "Category (e.g., Adventure, Relax, Culture)" }
+      },
+      "required": ["title", "description", "price", "duration", "image", "location"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A tour booking made by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user" },
+        "tourId": { "type": "string", "description": "ID of the tour" },
+        "tourTitle": { "type": "string", "description": "Title of the tour at time of booking" },
+        "userName": { "type": "string", "description": "Name of the customer" },
+        "userEmail": { "type": "string", "description": "Email of the customer" },
+        "date": { "type": "string", "format": "date-time", "description": "Booking date" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"], "description": "Status of the booking" },
+        "totalPrice": { "type": "number", "description": "Total price paid" }
+      },
+      "required": ["userId", "tourId", "tourTitle", "userName", "userEmail", "date", "status", "totalPrice"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["name", "email"]
+    }
+  },
+  "firestore": {
+    "tours": { "schema": "Tour", "description": "Collection of available tours" },
+    "bookings": { "schema": "Booking", "description": "User bookings" },
+    "users": { "schema": "User", "description": "User profiles" }
+  }
+}
